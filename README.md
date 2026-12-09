@@ -13,6 +13,10 @@
   [Live Demo](https://critiqueai.vercel.app) · [Evaluation Criteria](#-evaluation-framework) · [Architecture](#-architecture) · [Quick Start](#-quick-start)
 </div>
 
+<p align="center">
+  <img src="docs/demo.gif" alt="CritiqueAI Interactive Demo" width="100%" />
+</p>
+
 ---
 
 ## 📌 Overview
