@@ -188,7 +188,7 @@ export const AnimatedBorder: React.FC<{ className?: string }> = ({ className }) 
       <motion.div
         className="absolute inset-0"
         style={{
-          background: 'linear-gradient(90deg, transparent, rgba(6,182,212,0.4), transparent)',
+          background: 'linear-gradient(90deg, transparent, rgba(242,193,78,0.4), transparent)',
           backgroundSize: '200% 100%',
         }}
         animate={{ backgroundPosition: ['-200% 0%', '200% 0%'] }}

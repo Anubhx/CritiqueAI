@@ -1,3 +1,5 @@
+<p align="center"><img src="public/logo.svg" alt="" width="80" height="80"></p>
+
 <div align="center">
   # 🎯 CritiqueAI — Instant AI UX & Accessibility Audit Engine
 
@@ -13,9 +15,22 @@
   [Live Demo](https://critiqueai.vercel.app) · [Evaluation Criteria](#-evaluation-framework) · [Architecture](#-architecture) · [Quick Start](#-quick-start)
 </div>
 
-<p align="center">
-  <img src="docs/demo.gif" alt="CritiqueAI Interactive Demo" width="100%" />
-</p>
+## Demo
+
+Recorded on a local build with sample data. Sign-in and AI responses are stand-ins, so no real account or document appears.
+
+### The drop zone and what the review looks for
+
+![The drop zone and what the review looks for](docs/media/critique-home.gif)
+
+[4K video](docs/media/critique-home-4k.mp4)
+
+### Dropping a screenshot and reading the report
+
+![Dropping a screenshot and reading the report](docs/media/critique-report.gif)
+
+[4K video](docs/media/critique-report-4k.mp4)
+
 
 ---
 

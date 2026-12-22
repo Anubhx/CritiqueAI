@@ -15,6 +15,7 @@ import { UrlInputForm } from '@/components/critique/UrlInputForm';
 import { ActionMenu } from '@/components/critique/ActionMenu';
 import { CritiqueReportView } from '@/components/critique/CritiqueReport';
 import { CinematicScanner } from '@/components/motion';
+import { BelowFold } from '@/components/critique/BelowFold';
 import type { CritiqueMode, CritiqueReport, CritiqueStatus } from '@/types/critique';
 
 export default function HomePage() {
@@ -53,37 +54,43 @@ export default function HomePage() {
   }, []);
 
   return (
-    <main className="relative min-h-screen bg-[#000000] flex flex-col items-center justify-center overflow-x-hidden selection:bg-[#06B6D4] selection:text-white">
+    <>
+    <main className="relative min-h-screen bg-[#000000] flex flex-col items-center justify-center overflow-x-hidden selection:bg-[#F2C14E] selection:text-black">
       {/* ── GLOBAL DECORATIONS ── */}
+      {status === 'idle' && (
+      <>
       <div 
-        className="fixed z-50 font-mono text-white pointer-events-none"
-        style={{ top: 24, left: 24, fontSize: 13, opacity: 0.35 }}
+        className="absolute z-50 flex items-center gap-2 font-mono text-white pointer-events-none"
+        style={{ top: 24, left: 24, fontSize: 13, opacity: 0.75 }}
       >
+        <img src="/logo.svg" alt="" width={24} height={24} />
         CritiqueAI
       </div>
       
       <div 
-        className="fixed z-50 text-white pointer-events-none"
+        className="absolute z-50 whitespace-nowrap text-white pointer-events-none"
         style={{ 
           bottom: 24, 
           left: '50%', 
           transform: 'translateX(-50%)', 
           fontSize: 12, 
-          opacity: 0.22,
-          letterSpacing: '0.03em'
+          opacity: 0.6
         }}
       >
         ⌘V to paste from clipboard
       </div>
+      </>
+      )}
 
       {/* ── ERROR TOAST ── */}
       <AnimatePresence>
         {status === 'error' && error && (
           <motion.div
+            role="alert"
             initial={{ opacity: 0, y: -20, x: '-50%' }}
             animate={{ opacity: 1, y: 0, x: '-50%' }}
             exit={{ opacity: 0, y: -20, x: '-50%' }}
-            className="fixed top-6 left-1/2 z-50 px-6 py-3 rounded-full bg-[rgba(239,68,68,0.1)] border border-[rgba(239,68,68,0.2)] backdrop-blur-md shadow-2xl"
+            className="fixed top-6 left-1/2 z-50 px-5 py-3 rounded-lg bg-[#2A1416] border border-[rgba(239,68,68,0.2)]"
           >
             <p className="text-[14px] text-[#FCA5A5] font-medium flex items-center gap-2">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
@@ -102,10 +109,10 @@ export default function HomePage() {
             exit={{ opacity: 0, y: 20 }}
             className="absolute bottom-24 w-full max-w-md z-40 px-6"
           >
-            <div className="p-4 rounded-2xl bg-[rgba(17,17,19,0.8)] backdrop-blur-xl border border-[rgba(255,255,255,0.08)] shadow-2xl relative">
+            <div className="p-4 rounded-2xl bg-[#111113] border border-[rgba(255,255,255,0.08)] relative">
               <button 
                 onClick={() => setShowUrlInput(false)}
-                className="absolute top-2 right-2 p-2 text-[#71717A] hover:text-[#FAFAFA] transition-colors"
+                className="absolute top-2 right-2 p-2 text-[#A1A1AA] hover:text-[#FAFAFA] transition-colors"
                 aria-label="Close URL input"
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -148,15 +155,14 @@ export default function HomePage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
-             <div className="relative w-24 h-24 rounded-2xl border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.02)] overflow-hidden shadow-2xl">
+             <div className="relative w-24 h-24 rounded-2xl border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.02)] overflow-hidden">
                <CinematicScanner isScanning={true} />
              </div>
              <motion.p 
-               animate={{ opacity: [0.5, 1, 0.5] }} 
-               transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-               className="text-[14px] text-[#A1A1AA] font-mono tracking-wider uppercase"
+               role="status"
+               className="text-[14px] text-[#A1A1AA] font-mono"
              >
-               {status === 'capturing' ? 'Capturing URL...' : status === 'uploading' ? 'Uploading...' : 'Analyzing Interface...'}
+               {status === 'capturing' ? 'Capturing the page…' : status === 'uploading' ? 'Uploading…' : 'Reviewing the interface…'}
              </motion.p>
           </motion.div>
         )}
@@ -178,22 +184,12 @@ export default function HomePage() {
               transition={{ delay: 0.2, duration: 0.5 }}
             >
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg flex items-center justify-center"
-                     style={{
-                       background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.02) 100%)',
-                       border: '1px solid rgba(255,255,255,0.08)'
-                     }}>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FAFAFA" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="11" cy="11" r="8" />
-                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                  </svg>
-                </div>
                 <span className="text-[#FAFAFA] font-medium text-[14px]">CritiqueAI</span>
               </div>
               
               <button
                 onClick={handleReset}
-                className="flex items-center gap-2 px-4 py-2 rounded-full border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.03)] hover:bg-[rgba(255,255,255,0.06)] text-[13px] text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
+                className="flex items-center gap-2 px-4 py-2 rounded-md border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.03)] hover:bg-[rgba(255,255,255,0.06)] text-[13px] text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
                 aria-label="Start a new critique"
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -213,5 +209,7 @@ export default function HomePage() {
         <ActionMenu mode={mode} onModeChange={setMode} disabled={isAnalyzing} />
       )}
     </main>
+    {status === 'idle' && <BelowFold />}
+    </>
   );
 }

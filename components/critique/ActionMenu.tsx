@@ -23,7 +23,7 @@ export const ActionMenu: React.FC<ActionMenuProps> = ({ mode, onModeChange, disa
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-            className="absolute bottom-12 right-0 mb-2 p-3 bg-[rgba(17,17,19,0.9)] backdrop-blur-xl border border-[rgba(255,255,255,0.08)] rounded-2xl shadow-2xl origin-bottom-right w-[280px]"
+            className="absolute bottom-12 right-0 mb-2 p-3 bg-[rgba(17,17,19,0.9)] border border-[rgba(255,255,255,0.08)] rounded-2xl origin-bottom-right w-[280px]"
           >
             <div className="mb-2 px-1">
               <span className="text-[11px] font-semibold tracking-wide text-[#A1A1AA] uppercase">Analysis Mode</span>

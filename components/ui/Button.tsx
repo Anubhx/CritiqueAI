@@ -27,13 +27,11 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary: [
     'relative overflow-hidden',
-    'bg-[#06B6D4] text-[#FAFAFA]',
-    'hover:bg-[#0891B2]',
-    'active:bg-[#164E63]',
-    'shadow-[0_2px_12px_rgba(6,182,212,0.3)]',
-    'hover:shadow-[0_4px_20px_rgba(6,182,212,0.4)]',
-    'border border-[#67E8F9]/30',
-    'disabled:bg-[#27272A] disabled:text-[#52525B]',
+    'bg-[#F2C14E] text-[#161200]',
+    'hover:bg-[#C99A2E]',
+    'active:bg-[#C99A2E]',
+    'border border-[#F9DC92]/30',
+    'disabled:bg-[#27272A] disabled:text-[#9C9CA5]',
     'disabled:shadow-none disabled:cursor-not-allowed',
   ].join(' '),
   secondary: [
@@ -41,13 +39,13 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     'bg-[rgba(255,255,255,0.04)]',
     'text-[#E4E4E7]',
     'hover:bg-[rgba(255,255,255,0.07)] hover:border-[rgba(255,255,255,0.18)]',
-    'disabled:text-[#52525B] disabled:border-[rgba(255,255,255,0.05)]',
+    'disabled:text-[#9C9CA5] disabled:border-[rgba(255,255,255,0.05)]',
     'disabled:cursor-not-allowed',
   ].join(' '),
   ghost: [
     'text-[#A1A1AA]',
     'hover:text-[#FAFAFA] hover:bg-[rgba(255,255,255,0.05)]',
-    'disabled:text-[#52525B] disabled:cursor-not-allowed',
+    'disabled:text-[#9C9CA5] disabled:cursor-not-allowed',
   ].join(' '),
 };
 

@@ -78,7 +78,7 @@ export const UrlInputForm: React.FC<UrlInputFormProps> = ({
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-3" noValidate>
       {/* Visible label */}
-      <label htmlFor="url-input" className="text-[12px] font-medium text-[#71717A]">
+      <label htmlFor="url-input" className="text-[12px] font-medium text-[#A1A1AA]">
         Website URL
       </label>
 
@@ -95,10 +95,10 @@ export const UrlInputForm: React.FC<UrlInputFormProps> = ({
               style={{
                 background: validationError
                   ? 'rgba(239,68,68,0.15)'
-                  : 'rgba(6,182,212,0.12)',
+                  : 'rgba(242,193,78,0.12)',
                 boxShadow: validationError
                   ? '0 0 0 1.5px rgba(239,68,68,0.50)'
-                  : '0 0 0 1.5px rgba(6,182,212,0.50)',
+                  : '0 0 0 1.5px rgba(242,193,78,0.50)',
                 borderRadius: '12px',
               }}
               aria-hidden="true"

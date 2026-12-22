@@ -21,15 +21,15 @@ interface ScoreDisplayProps {
   summary: string;
 }
 
-function getScoreTheme(score: number): { color: string; glow: string; label: string } {
-  if (score >= 85) return { color: '#34D399', glow: 'rgba(52,211,153,0.20)', label: 'Solid foundation' };
-  if (score >= 70) return { color: '#FBBF24', glow: 'rgba(251,191,36,0.20)',  label: 'Some issues to address' };
-  if (score >= 50) return { color: '#FB923C', glow: 'rgba(251,146,60,0.20)',  label: 'Needs attention' };
-  return              { color: '#F87171', glow: 'rgba(248,113,113,0.20)',     label: 'Significant problems' };
+function getScoreTheme(score: number): { color: string; label: string } {
+  if (score >= 85) return { color: '#34D399',  label: 'Solid foundation' };
+  if (score >= 70) return { color: '#FBBF24',  label: 'Some issues to address' };
+  if (score >= 50) return { color: '#FB923C',  label: 'Needs attention' };
+  return              { color: '#F87171',  label: 'Significant problems' };
 }
 
 export const ScoreDisplay: React.FC<ScoreDisplayProps> = ({ score, summary }) => {
-  const { color, glow, label } = getScoreTheme(score);
+  const { color, label } = getScoreTheme(score);
   const reduced = useReducedMotion();
 
   // CountUp logic
@@ -91,7 +91,6 @@ export const ScoreDisplay: React.FC<ScoreDisplayProps> = ({ score, summary }) =>
             strokeDasharray={circumference}
             strokeDashoffset={dashoffset}
             transform="rotate(-90 44 44)"
-            style={{ filter: `drop-shadow(0 0 6px ${glow})` }}
             initial={reduced ? {} : { strokeDashoffset: circumference }}
             animate={{ strokeDashoffset: dashoffset }}
             transition={{ duration: 1.4, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -106,7 +105,7 @@ export const ScoreDisplay: React.FC<ScoreDisplayProps> = ({ score, summary }) =>
           >
             {display}
           </span>
-          <span className="text-mono text-[10px] text-[#52525B] mt-0.5">/100</span>
+          <span className="text-mono text-[10px] text-[#9C9CA5] mt-0.5">/100</span>
         </div>
       </div>
 
@@ -118,7 +117,7 @@ export const ScoreDisplay: React.FC<ScoreDisplayProps> = ({ score, summary }) =>
           transition={{ delay: 0.4, duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
         >
           <div className="text-[15px] font-semibold mb-1" style={{ color }}>{label}</div>
-          <p className="text-[13px] text-[#71717A] leading-relaxed">{summary}</p>
+          <p className="text-[13px] text-[#A1A1AA] leading-relaxed">{summary}</p>
         </motion.div>
       </div>
     </motion.div>

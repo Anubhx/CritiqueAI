@@ -19,12 +19,12 @@ export default async function ReportPage({ params }: PageProps) {
       <main className="min-h-screen flex items-center justify-center">
         <div className="text-center max-w-[400px] px-6">
           <h1 className="text-h2 mb-2">Report not found</h1>
-          <p className="text-[14px] text-[#57534E]">
+          <p className="text-[14px] text-[#9C9CA5]">
             This report may have expired or the link may be incorrect.
           </p>
           <a
             href="/"
-            className="inline-block mt-4 text-[#4338CA] text-[14px] underline hover:no-underline"
+            className="inline-block mt-4 text-accent text-[14px] underline hover:no-underline"
           >
             Run a new critique
           </a>
@@ -43,28 +43,15 @@ export default async function ReportPage({ params }: PageProps) {
 
   return (
     <main className="min-h-screen">
-      <header className="border-b border-[#E7E5E4] bg-white h-[60px] flex items-center">
+      <header className="border-b border-border h-[60px] flex items-center">
         <div className="w-full px-4 md:px-8 flex items-center justify-between">
-          <a href="/" className="flex items-center gap-2 cursor-pointer" aria-label="CritiqueAI home">
-            <div className="w-7 h-7 rounded-md bg-[#4338CA] flex items-center justify-center shrink-0" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-            </div>
-            <span className="text-[15px] font-semibold text-[#1C1917] tracking-tight">CritiqueAI</span>
-          </a>
-          <a
-            href="/"
-            className="text-[13px] text-[#4338CA] hover:text-[#3730A3] transition-colors cursor-pointer"
-          >
-            Run your own critique →
-          </a>
+          <a href="/" className="text-[15px] font-semibold">CritiqueAI</a>
+          <a href="/" className="text-[13px] text-accent underline underline-offset-2">Run your own critique</a>
         </div>
       </header>
 
       <div className="content-container py-10">
-        <p className="text-[12px] text-[#A8A29E] font-mono mb-6">
+        <p className="text-[12px] text-[#9C9CA5] font-mono mb-6">
           Shared report · {new Date(stored.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
         </p>
         <CritiqueReportView

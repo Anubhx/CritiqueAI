@@ -5,6 +5,7 @@
  */
 
 import type { ViewportPreference } from '@/lib/critique-modes';
+import { isSafePublicUrl } from '@/lib/url-guard';
 
 export interface CaptureResult {
   imageBase64: string;
@@ -53,34 +54,58 @@ export async function captureScreenshot(
     throw err;
   }
 
-  // Dynamic import so this module only loads server-side
-  // On Vercel, uses @sparticuz/chromium-min + playwright-core
-  let chromium: typeof import('@sparticuz/chromium-min');
-  let playwright: typeof import('playwright-core');
-
-  try {
-    chromium = await import('@sparticuz/chromium-min');
-    playwright = await import('playwright-core');
-  } catch {
-    // Local dev fallback — use system Playwright install
-    const { chromium: localChromium } = await import('playwright-core');
-    return captureWithBrowser(url, viewport, localChromium, null);
+  if (!(await isSafePublicUrl(parsedUrl))) {
+    const err: CaptureError = {
+      type: 'invalid_url',
+      message: 'Only public web addresses can be captured.',
+    };
+    throw err;
   }
 
+  // Determine if running in a Linux serverless environment (Vercel / AWS Lambda)
+  const isServerless =
+    process.platform === 'linux' &&
+    Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+
+  if (!isServerless) {
+    // Local dev / non-serverless: use local Playwright
+    let localPlaywright: typeof import('playwright-core');
+    try {
+      localPlaywright = (await import('playwright')) as unknown as typeof import('playwright-core');
+    } catch {
+      localPlaywright = await import('playwright-core');
+    }
+
+    const browser = await localPlaywright.chromium.launch({
+      headless: true,
+      args: ['--no-sandbox', '--disable-setuid-sandbox'],
+    });
+
+    try {
+      return await captureWithBrowser(url, viewport, null, browser);
+    } finally {
+      await browser.close();
+    }
+  }
+
+  // Serverless Linux (Vercel / AWS Lambda)
+  const chromium = (await import('@sparticuz/chromium-min')).default;
+  const playwright = await import('playwright-core');
+
   try {
-    await (chromium.default as unknown as { font: (url: string) => Promise<void> }).font(
+    await (chromium as unknown as { font: (url: string) => Promise<void> }).font(
       'https://raw.githack.com/googlefonts/noto-fonts/main/hinted/ttf/NotoSans/NotoSans-Regular.ttf',
     );
   } catch {
     // Font preload is optional — continue if it fails
   }
 
-  const executablePath = await chromium.default.executablePath(
+  const executablePath = await chromium.executablePath(
     `https://github.com/Sparticuz/chromium/releases/download/v131.0.1/chromium-v131.0.1-pack.tar`
   );
 
   const browser = await playwright.chromium.launch({
-    args: chromium.default.args,
+    args: chromium.args,
     executablePath,
     headless: true,
   });
@@ -101,12 +126,13 @@ async function captureWithBrowser(
   const viewportSize = viewport === 'mobile' ? MOBILE_VIEWPORT : DESKTOP_VIEWPORT;
 
   let browser = existingBrowser;
+  let launchedByUs = false;
   if (!browser && chromiumLauncher) {
     browser = await chromiumLauncher.launch({
       headless: true,
       args: ['--no-sandbox', '--disable-setuid-sandbox'],
-      defaultViewport: viewportSize,
     });
+    launchedByUs = true;
   }
   if (!browser) throw new Error('No browser available');
 
@@ -122,11 +148,41 @@ async function captureWithBrowser(
         : 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
   });
 
+  // page.route() does not see redirect hops, so every request is also checked
+  // here and the screenshot is withheld if any of them went somewhere private.
+  const checks: Promise<boolean>[] = [];
+  page.on('request', (request) => {
+    const target = new URL(request.url());
+    if (target.protocol === 'http:' || target.protocol === 'https:') {
+      checks.push(isSafePublicUrl(target));
+    }
+  });
+  await page.route('**/*', async (route) => {
+    const target = new URL(route.request().url());
+    const isWeb = target.protocol === 'http:' || target.protocol === 'https:';
+    if (isWeb && !(await isSafePublicUrl(target))) return route.abort('blockedbyclient');
+    return route.continue();
+  });
+
   try {
-    const response = await page.goto(url, {
-      waitUntil: 'networkidle',
-      timeout: NAVIGATION_TIMEOUT_MS,
-    });
+    let response: import('playwright-core').Response | null = null;
+    try {
+      response = await page.goto(url, {
+        waitUntil: 'networkidle',
+        timeout: NAVIGATION_TIMEOUT_MS,
+      });
+    } catch (navErr) {
+      const msg = (navErr as Error).message || '';
+      // If networkidle times out, check if the page actually loaded DOM content
+      if (msg.includes('Timeout') || msg.includes('timeout')) {
+        const content = await page.content().catch(() => '');
+        if (!content || content.length < 150) {
+          throw navErr;
+        }
+      } else {
+        throw navErr;
+      }
+    }
 
     const status = response?.status() ?? 0;
 
@@ -172,6 +228,14 @@ async function captureWithBrowser(
       fullPage: false, // Viewport capture, not full page scroll
     });
 
+    if ((await Promise.all(checks)).includes(false)) {
+      const err: CaptureError = {
+        type: 'invalid_url',
+        message: 'That page reaches a private network address, so it cannot be captured.',
+      };
+      throw err;
+    }
+
     const imageBase64 = screenshotBuffer.toString('base64');
     return { imageBase64, mimeType: 'image/png' };
   } catch (err) {
@@ -199,5 +263,8 @@ async function captureWithBrowser(
     throw err;
   } finally {
     await page.close();
+    if (launchedByUs && browser) {
+      await browser.close();
+    }
   }
 }
