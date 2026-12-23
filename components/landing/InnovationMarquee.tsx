@@ -49,7 +49,7 @@ export function InnovationMarquee({ onSeeProjectsClick }: InnovationMarqueeProps
           >
             <h2
               id="innovation-heading"
-              className="font-display-vexon text-[clamp(42px,6.4vw,80px)] leading-[0.95] text-[#F3F5F8]"
+              className="font-display-condensed text-[clamp(42px,6.4vw,80px)] leading-[0.95] text-[#F3F5F8]"
             >
               <span className="block">FIGURES FOR ANY</span>
               <span className="block text-[#8E96A4]">
@@ -82,7 +82,7 @@ export function InnovationMarquee({ onSeeProjectsClick }: InnovationMarqueeProps
 
         {/* Continuous horizontal marquee */}
         <div
-          aria-label="Teams and ecosystems compatible with VEXON CritiqueAI"
+          aria-label="Teams and ecosystems compatible with CritiqueAI"
           className="relative mt-16 overflow-hidden border-y border-white/[0.06] py-5"
         >
           <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#030406] to-transparent" />
@@ -91,7 +91,7 @@ export function InnovationMarquee({ onSeeProjectsClick }: InnovationMarqueeProps
           <div
             className={[
               'flex w-max items-center gap-12 sm:gap-16',
-              !reduced ? 'animate-vexon-marquee hover:[animation-play-state:paused]' : 'flex-wrap justify-center w-full',
+              !reduced ? 'animate-brand-marquee hover:[animation-play-state:paused]' : 'flex-wrap justify-center w-full',
             ].join(' ')}
           >
             {(reduced ? BRANDS : loopBrands).map((brand, i) => (

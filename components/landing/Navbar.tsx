@@ -9,7 +9,7 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: 'AI INTELLIGENCE', href: '#ai-intelligence' },
-  { label: 'ABOUT VEXON', href: '#about-vexon' },
+  { label: 'ABOUT CRITIQUEAI', href: '#about-critique' },
   { label: 'MISSION INTELLIGENCE', href: '#mission-intelligence' },
 ];
 
@@ -33,14 +33,14 @@ export function Navbar({ onOpenDemo, showLandingLinks = true }: NavbarProps) {
       ].join(' ')}
     >
       <div className="content-container flex items-start justify-between py-4 sm:py-5 gap-4">
-        {/* Top-left VEXON wordmark + version bracket */}
+        {/* Top-left CritiqueAI wordmark + version bracket */}
         <a
           href="#ai-intelligence"
           className="group flex flex-col gap-0.5 focus-visible:outline-none"
         >
-          <span className="flex items-center gap-2 font-display-vexon text-[24px] sm:text-[26px] tracking-tight text-[#F3F5F8] group-hover:text-white transition-colors">
+          <span className="flex items-center gap-2 font-display-condensed text-[24px] sm:text-[26px] tracking-tight text-[#F3F5F8] group-hover:text-white transition-colors">
             <span className="inline-block h-2 w-2 rounded-full bg-[#5E8BFF] shadow-[0_0_12px_rgba(94,139,255,0.8)]" aria-hidden="true" />
-            VEXON
+            CRITIQUEAI
           </span>
           <span className="font-mono text-[11px] tracking-[0.14em] text-[#7C8594]">
             [ V.01.5.N ]

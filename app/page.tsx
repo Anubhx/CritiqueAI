@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * page.tsx — VEXON × CritiqueAI
+ * page.tsx — CritiqueAI
  *
  * Orchestrates the kinetic swirling particle vortex landing page, narrative sequence,
  * glowing 3-column capability grid, innovation marquee, and the interactive
@@ -11,12 +11,12 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
-import { ParticleVortexCanvas } from '@/components/vexon/ParticleVortexCanvas';
-import { Navbar } from '@/components/vexon/Navbar';
-import { HeroSection } from '@/components/vexon/HeroSection';
-import { NarrativeSection } from '@/components/vexon/NarrativeSection';
-import { CapabilityCards } from '@/components/vexon/CapabilityCards';
-import { InnovationMarquee } from '@/components/vexon/InnovationMarquee';
+import { ParticleVortexCanvas } from '@/components/landing/ParticleVortexCanvas';
+import { Navbar } from '@/components/landing/Navbar';
+import { HeroSection } from '@/components/landing/HeroSection';
+import { NarrativeSection } from '@/components/landing/NarrativeSection';
+import { CapabilityCards } from '@/components/landing/CapabilityCards';
+import { InnovationMarquee } from '@/components/landing/InnovationMarquee';
 
 import { GlobalDropCanvas } from '@/components/critique/GlobalDropCanvas';
 import { UrlInputForm } from '@/components/critique/UrlInputForm';
@@ -345,7 +345,7 @@ export default function HomePage() {
                     <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7C8594]">
                       [ INTERACTIVE PRODUCT ]
                     </p>
-                    <h2 id="workspace-heading" className="mt-2 font-display-vexon text-[clamp(30px,4vw,46px)] text-[#F3F5F8]">
+                    <h2 id="workspace-heading" className="mt-2 font-display-condensed text-[clamp(30px,4vw,46px)] text-[#F3F5F8]">
                       TEST YOUR INTERFACE IN REAL TIME
                     </h2>
                   </div>

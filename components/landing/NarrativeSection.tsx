@@ -7,7 +7,7 @@ export function NarrativeSection() {
 
   return (
     <section
-      id="about-vexon"
+      id="about-critique"
       aria-labelledby="narrative-heading"
       className="relative z-10 py-24 sm:py-32"
     >

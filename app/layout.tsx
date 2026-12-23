@@ -23,19 +23,19 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'VEXON × CritiqueAI — Autonomous UX & Product Intelligence',
+  title: 'CritiqueAI — Autonomous UX & Product Intelligence',
   description:
-    'Where raw interface signals become your unfair advantage. Automated heuristic audits, WCAG 2.1 AA checks, and structured design intelligence powered by VEXON.',
+    'Where raw interface signals become your unfair advantage. Automated heuristic audits, WCAG 2.1 AA checks, and structured design intelligence powered by CritiqueAI.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? 'https://critiqueaibyanubhav.vercel.app'),
   openGraph: {
-    title: 'VEXON × CritiqueAI — Autonomous UX & Product Intelligence',
+    title: 'CritiqueAI — Autonomous UX & Product Intelligence',
     description:
       'Automated heuristic audits, WCAG 2.1 AA checks, and structured design fixes with an instant zero-API-key Interactive Demo.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'VEXON × CritiqueAI — Autonomous UX & Product Intelligence',
+    title: 'CritiqueAI — Autonomous UX & Product Intelligence',
     description: 'Where raw data and interface signals become your unfair advantage.',
   },
   other: {

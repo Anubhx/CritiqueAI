@@ -23,7 +23,7 @@ export function BelowFold() {
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7C8594] mb-2">
           [ SPATIAL DIAGNOSTICS ]
         </p>
-        <h2 id="pins-title" className="font-display-vexon text-[clamp(28px,3.6vw,42px)] text-[#F3F5F8]">
+        <h2 id="pins-title" className="font-display-condensed text-[clamp(28px,3.6vw,42px)] text-[#F3F5F8]">
           PROBLEMS PINNED WHERE THEY ARE
         </h2>
         <Play className="mt-8 rounded-2xl border border-white/[0.08] bg-[#090B0F]/80 p-6 sm:p-8">
@@ -73,7 +73,7 @@ export function BelowFold() {
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7C8594] mb-2">
           [ EVALUATION MODES ]
         </p>
-        <h2 id="modes-title" className="font-display-vexon text-[clamp(28px,3.6vw,42px)] text-[#F3F5F8]">
+        <h2 id="modes-title" className="font-display-condensed text-[clamp(28px,3.6vw,42px)] text-[#F3F5F8]">
           FOUR WAYS TO LOOK
         </h2>
         <Play className="mt-6">
@@ -93,7 +93,7 @@ export function BelowFold() {
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7C8594] mb-2">
           [ DOCUMENTATION ]
         </p>
-        <h2 id="faq-title" className="mb-4 font-display-vexon text-[clamp(28px,3.6vw,42px)] text-[#F3F5F8]">
+        <h2 id="faq-title" className="mb-4 font-display-condensed text-[clamp(28px,3.6vw,42px)] text-[#F3F5F8]">
           QUESTIONS PEOPLE ASK
         </h2>
         {QUESTIONS.map(([question, answer]) => (
@@ -105,7 +105,7 @@ export function BelowFold() {
       </section>
 
       <footer className="mx-auto mt-20 flex max-w-5xl flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-8 font-mono text-[11px] text-[#7C8594]">
-        <span>VEXON &times; CRITIQUEAI [ V.01.5.N ]</span>
+        <span>CRITIQUEAI [ V.01.5.N ]</span>
         <span>HEURISTICS &middot; WCAG 2.1 AA &middot; GESTALT INTELLIGENCE</span>
       </footer>
     </div>

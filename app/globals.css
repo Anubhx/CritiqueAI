@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── VEXON / CritiqueAI Pitch-Black + Electric Cobalt Design Tokens ────── */
+/* ─── CritiqueAI Pitch-Black + Electric Cobalt Design Tokens ────────────── */
 :root {
   color-scheme: dark;
 
@@ -98,7 +98,7 @@ body {
 }
 
 /* ─── Typography Helpers ─────────────────────────────────────────────────── */
-.font-display-vexon {
+.font-display-condensed {
   font-family: var(--font-barlow), 'Barlow Condensed', sans-serif;
   font-weight: 700;
   line-height: 0.96;
@@ -207,13 +207,13 @@ body {
 }
 
 /* ─── Marquee Strip ──────────────────────────────────────────────────────── */
-@keyframes vexon-marquee {
+@keyframes brand-marquee {
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }
 }
 
-.animate-vexon-marquee {
-  animation: vexon-marquee 26s linear infinite;
+.animate-brand-marquee {
+  animation: brand-marquee 26s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

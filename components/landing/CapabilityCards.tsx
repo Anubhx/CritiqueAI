@@ -49,7 +49,7 @@ function CapabilityEmblem({ kind, reduced }: { kind: CapabilityItem['kind']; red
         />
         <svg viewBox="0 0 64 64" className="relative h-16 w-16 drop-shadow-[0_0_16px_rgba(94,139,255,0.55)]" fill="none" aria-hidden="true">
           <defs>
-            <linearGradient id="vexon-cursor-grad" x1="12" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+            <linearGradient id="critique-cursor-grad" x1="12" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stopColor="#E6EDF7" />
               <stop offset="52%" stopColor="#89A8E8" />
               <stop offset="100%" stopColor="#5E8BFF" />
@@ -57,7 +57,7 @@ function CapabilityEmblem({ kind, reduced }: { kind: CapabilityItem['kind']; red
           </defs>
           <path
             d="M16 10L50 28L33 34L27 51L16 10Z"
-            fill="url(#vexon-cursor-grad)"
+            fill="url(#critique-cursor-grad)"
             stroke="#E6EDF7"
             strokeOpacity="0.6"
             strokeWidth="1.5"
@@ -83,7 +83,7 @@ function CapabilityEmblem({ kind, reduced }: { kind: CapabilityItem['kind']; red
         />
         <svg viewBox="0 0 64 64" className="relative h-16 w-16 drop-shadow-[0_0_18px_rgba(94,139,255,0.5)]" fill="none" aria-hidden="true">
           <defs>
-            <linearGradient id="vexon-star-grad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+            <linearGradient id="critique-star-grad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stopColor="#E6EDF7" />
               <stop offset="60%" stopColor="#5E8BFF" />
               <stop offset="100%" stopColor="#3861D6" />
@@ -91,7 +91,7 @@ function CapabilityEmblem({ kind, reduced }: { kind: CapabilityItem['kind']; red
           </defs>
           <path
             d="M32 6L37.5 22.5L54 20L42 32L54 44L37.5 41.5L32 58L26.5 41.5L10 44L22 32L10 20L26.5 22.5L32 6Z"
-            fill="url(#vexon-star-grad)"
+            fill="url(#critique-star-grad)"
             stroke="#E6EDF7"
             strokeOpacity="0.45"
             strokeWidth="1.2"
@@ -116,7 +116,7 @@ function CapabilityEmblem({ kind, reduced }: { kind: CapabilityItem['kind']; red
       />
       <svg viewBox="0 0 64 64" className="relative h-16 w-16 drop-shadow-[0_0_18px_rgba(94,139,255,0.6)]" fill="none" aria-hidden="true">
         <defs>
-          <linearGradient id="vexon-bolt-grad" x1="20" y1="8" x2="44" y2="56" gradientUnits="userSpaceOnUse">
+          <linearGradient id="critique-bolt-grad" x1="20" y1="8" x2="44" y2="56" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#E6EDF7" />
             <stop offset="50%" stopColor="#89A8E8" />
             <stop offset="100%" stopColor="#5E8BFF" />
@@ -124,7 +124,7 @@ function CapabilityEmblem({ kind, reduced }: { kind: CapabilityItem['kind']; red
         </defs>
         <path
           d="M36 8L16 35H30L26 56L48 27H34L36 8Z"
-          fill="url(#vexon-bolt-grad)"
+          fill="url(#critique-bolt-grad)"
           stroke="#E6EDF7"
           strokeOpacity="0.55"
           strokeWidth="1.4"
@@ -207,7 +207,7 @@ export function CapabilityCards() {
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7C8594]">
               [ MISSION INTELLIGENCE ]
             </p>
-            <h2 id="capabilities-heading" className="mt-2 font-display-vexon text-[clamp(30px,4vw,46px)] text-[#F3F5F8]">
+            <h2 id="capabilities-heading" className="mt-2 font-display-condensed text-[clamp(30px,4vw,46px)] text-[#F3F5F8]">
               THREE LAYERS OF SIGNAL EXECUTION
             </h2>
           </div>

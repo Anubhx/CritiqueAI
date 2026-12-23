@@ -41,7 +41,7 @@ export function HeroSection({ onBuildClick, onWatchDemoClick }: HeroSectionProps
               [ AI INTELLIGENCE ]
             </p>
 
-            <h1 className="font-display-vexon text-[clamp(48px,7.2vw,88px)] leading-[0.95] text-[#F3F5F8] tracking-[-0.015em]">
+            <h1 className="font-display-condensed text-[clamp(48px,7.2vw,88px)] leading-[0.95] text-[#F3F5F8] tracking-[-0.015em]">
               <span className="block">WHERE RAW DATA</span>
               <span className="block">
                 <span className="text-[#89A8E8] inline-block mr-2.5" aria-hidden="true">
@@ -68,7 +68,7 @@ export function HeroSection({ onBuildClick, onWatchDemoClick }: HeroSectionProps
               </div>
 
               <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#9AA2B0] mb-6">
-                Vexon AI unifies interface captures, heuristic workflows, and UX telemetry signals
+                CritiqueAI unifies interface captures, heuristic workflows, and UX telemetry signals
                 into one intelligence engine so SaaS teams can automate audits and scale smarter.
               </p>
 

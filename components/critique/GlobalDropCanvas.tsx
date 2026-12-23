@@ -178,7 +178,7 @@ export const GlobalDropCanvas: React.FC<GlobalDropCanvasProps> = ({
 
         {/* Primary Affordance (h2 to preserve single page h1 in Hero) */}
         <motion.h2
-          className="font-display-vexon text-[clamp(32px,4.5vw,52px)] text-[#F3F5F8] tracking-tight mb-5"
+          className="font-display-condensed text-[clamp(32px,4.5vw,52px)] text-[#F3F5F8] tracking-tight mb-5"
           animate={{ y: dragOver ? -8 : 0, scale: dragOver ? 1.04 : 1 }}
           transition={{ type: 'spring', stiffness: 300, damping: 25 }}
         >
