@@ -17,6 +17,7 @@ interface GlobalDropCanvasProps {
   onSuccess: (report: unknown, imageBase64: string, mimeType: string) => void;
   onError: (message: string) => void;
   onUrlInputTrigger?: () => void;
+  onDemoTrigger?: () => void;
 }
 
 const ACCEPTED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
@@ -28,6 +29,7 @@ export const GlobalDropCanvas: React.FC<GlobalDropCanvasProps> = ({
   onSuccess,
   onError,
   onUrlInputTrigger,
+  onDemoTrigger,
 }) => {
   const [dragOver, setDragOver] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -209,13 +211,45 @@ export const GlobalDropCanvas: React.FC<GlobalDropCanvasProps> = ({
 
         {/* Hint Text */}
         <motion.p
-          className="text-white font-normal pointer-events-none mt-[32px] text-center"
+          className="text-white font-normal pointer-events-none mt-[32px] text-center px-4"
           style={{ fontSize: 13 }}
           animate={{ opacity: dragOver ? 0 : 0.65, y: dragOver ? 10 : 0 }}
           transition={{ duration: 0.2 }}
         >
           Checks contrast, hierarchy, tap targets, and 9 other heuristics
         </motion.p>
+
+        {/* Themed Recruiter Interactive Demo Trigger (Zero API keys used) */}
+        {onDemoTrigger && (
+          <motion.div
+            className="mt-7 flex flex-col items-center gap-2"
+            animate={{ opacity: dragOver ? 0 : 1, y: dragOver ? 10 : 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <button
+              type="button"
+              onClick={onDemoTrigger}
+              className={[
+                'group relative inline-flex items-center gap-2.5 rounded-full px-5 py-2.5',
+                'bg-[#111113] border border-[rgba(242,193,78,0.34)] text-[#FAFAFA]',
+                'shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_12px_30px_-10px_rgba(0,0,0,0.8)]',
+                'hover:border-[#F2C14E] hover:bg-[rgba(242,193,78,0.10)]',
+                'transition-all duration-200 cursor-pointer text-[13px] font-medium tracking-tight',
+              ].join(' ')}
+            >
+              <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                {!reduced && (
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F2C14E] opacity-75" />
+                )}
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#F2C14E]" />
+              </span>
+              <span>Try Interactive Demo</span>
+              <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-[rgba(242,193,78,0.12)] text-[#F6D27A] border border-[rgba(242,193,78,0.22)]">
+                No API key needed
+              </span>
+            </button>
+          </motion.div>
+        )}
       </div>
     </motion.div>
   );

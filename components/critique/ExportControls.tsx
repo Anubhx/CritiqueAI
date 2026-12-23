@@ -10,12 +10,14 @@ interface ExportControlsProps {
   report: CritiqueReport;
   imageBase64: string;
   mimeType: string;
+  demoPresetId?: string;
 }
 
 export const ExportControls: React.FC<ExportControlsProps> = ({
   report,
   imageBase64,
   mimeType,
+  demoPresetId,
 }) => {
   const [copyState, setCopyState] = useState<'idle' | 'copied'>('idle');
   const [shareState, setShareState] = useState<'idle' | 'loading' | 'copied' | 'error'>('idle');
@@ -38,6 +40,24 @@ export const ExportControls: React.FC<ExportControlsProps> = ({
   }, [report]);
 
   const handleShareLink = useCallback(async () => {
+    if (demoPresetId) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('demo', demoPresetId);
+      try {
+        await navigator.clipboard.writeText(url.toString());
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = url.toString();
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      setShareState('copied');
+      setTimeout(() => setShareState('idle'), 2500);
+      return;
+    }
+
     setShareState('loading');
     try {
       const res = await fetch('/api/share', {
@@ -58,7 +78,7 @@ export const ExportControls: React.FC<ExportControlsProps> = ({
       setShareState('error');
       setTimeout(() => setShareState('idle'), 3000);
     }
-  }, [report, imageBase64, mimeType]);
+  }, [report, imageBase64, mimeType, demoPresetId]);
 
   return (
     <div className="flex flex-wrap gap-2" role="group" aria-label="Export options">

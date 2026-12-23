@@ -57,7 +57,10 @@ export const AnnotatedScreenshot: React.FC<AnnotatedScreenshotProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [markers, setMarkers] = useState<Marker[]>([]);
-  const imgSrc = `data:${mimeType};base64,${imageBase64}`;
+  const imgSrc =
+    imageBase64.startsWith('/') || imageBase64.startsWith('http') || imageBase64.startsWith('data:')
+      ? imageBase64
+      : `data:${mimeType};base64,${imageBase64}`;
   const reduced = useReducedMotion();
 
   useEffect(() => {

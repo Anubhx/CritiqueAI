@@ -29,6 +29,7 @@ interface CritiqueReportViewProps {
   report: CritiqueReport;
   imageBase64: string;
   mimeType: string;
+  demoPresetId?: string;
 }
 
 const CATEGORY_LABELS: Record<IssueCategory, string> = {
@@ -49,6 +50,7 @@ export const CritiqueReportView: React.FC<CritiqueReportViewProps> = ({
   report,
   imageBase64,
   mimeType,
+  demoPresetId,
 }) => {
   const [highlightedIssueId, setHighlightedIssueId] = useState<string | null>(null);
 
@@ -90,7 +92,7 @@ export const CritiqueReportView: React.FC<CritiqueReportViewProps> = ({
             {report.issues.length} {report.issues.length === 1 ? 'issue' : 'issues'}
           </span>
         </div>
-        <ExportControls report={report} imageBase64={imageBase64} mimeType={mimeType} />
+        <ExportControls report={report} imageBase64={imageBase64} mimeType={mimeType} demoPresetId={demoPresetId} />
       </motion.div>
 
       {/* Score */}
