@@ -69,7 +69,7 @@ export const ScoreDisplay: React.FC<ScoreDisplayProps> = ({ score, summary }) =>
       initial={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className="flex items-center gap-5 p-5 rounded-xl border border-[rgba(255,255,255,0.07)] bg-[rgba(255,255,255,0.02)]"
+      className="flex items-center gap-5 p-5 rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#090B0F]/92 backdrop-blur-sm"
     >
       {/* Score ring */}
       <div className="shrink-0 relative" aria-label={`Overall score: ${score} out of 100`}>

@@ -61,9 +61,9 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
                 'relative flex flex-col gap-1 p-3 rounded-xl cursor-pointer',
                 'transition-colors duration-150 group',
                 isSelected
-                  ? 'bg-[rgba(242,193,78,0.12)] border border-[rgba(242,193,78,0.40)]'
-                  : 'bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.07)]',
-                'hover:border-[rgba(255,255,255,0.14)] hover:bg-[rgba(255,255,255,0.04)]',
+                  ? 'bg-[rgba(94,139,255,0.14)] border border-[rgba(94,139,255,0.48)]'
+                  : 'bg-[#090B0F] border border-[rgba(255,255,255,0.08)]',
+                'hover:border-[rgba(137,168,232,0.3)] hover:bg-[#0F131B]',
                 disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer',
               ].join(' ')}
             >
@@ -81,7 +81,7 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
               {isSelected && (
                 <motion.span
                   layoutId="mode-indicator"
-                  className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[#F6D27A]"
+                  className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[#89A8E8] shadow-[0_0_8px_rgba(94,139,255,0.8)]"
                   initial={false}
                   transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 500, damping: 35 }}
                   aria-hidden="true"
@@ -90,12 +90,12 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
 
               {/* Icon + Label row */}
               <div className="flex items-center gap-2">
-                <span className={isSelected ? 'text-[#F6D27A]' : 'text-[#9C9CA5] group-hover:text-[#A1A1AA]'}>
+                <span className={isSelected ? 'text-[#89A8E8]' : 'text-[#7C8594] group-hover:text-[#9AA2B0]'}>
                   {MODE_ICONS[mode]}
                 </span>
                 <span
                   className={`text-[13px] font-semibold leading-tight ${
-                    isSelected ? 'text-[#E4E4E7]' : 'text-[#A1A1AA]'
+                    isSelected ? 'text-[#F3F5F8]' : 'text-[#9AA2B0]'
                   }`}
                 >
                   {label}

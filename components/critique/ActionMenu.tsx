@@ -23,10 +23,10 @@ export const ActionMenu: React.FC<ActionMenuProps> = ({ mode, onModeChange, disa
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-            className="absolute bottom-12 right-0 mb-2 p-3 bg-[rgba(17,17,19,0.9)] border border-[rgba(255,255,255,0.08)] rounded-2xl origin-bottom-right w-[280px]"
+            className="absolute bottom-12 right-0 mb-2 p-3 bg-[#090B0F]/95 backdrop-blur-md border border-[rgba(255,255,255,0.10)] rounded-2xl origin-bottom-right w-[290px] shadow-[0_16px_40px_rgba(0,0,0,0.75)]"
           >
             <div className="mb-2 px-1">
-              <span className="text-[11px] font-semibold tracking-wide text-[#A1A1AA] uppercase">Analysis Mode</span>
+              <span className="font-mono text-[10px] tracking-[0.14em] text-[#7C8594] uppercase">[ AUDIT MODE ]</span>
             </div>
             <ModeSelector selected={mode} onChange={(m) => { onModeChange(m); setIsOpen(false); }} disabled={disabled} />
           </motion.div>
@@ -36,7 +36,7 @@ export const ActionMenu: React.FC<ActionMenuProps> = ({ mode, onModeChange, disa
       <button
         onClick={() => setIsOpen(!isOpen)}
         disabled={disabled}
-        className="w-10 h-10 rounded-full bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-[rgba(255,255,255,0.06)] flex items-center justify-center transition-colors disabled:opacity-50"
+        className="w-10 h-10 rounded-full bg-[#090B0F]/90 backdrop-blur-md border border-[rgba(255,255,255,0.12)] text-[#9AA2B0] hover:text-[#F3F5F8] hover:border-[#5E8BFF]/50 flex items-center justify-center transition-colors disabled:opacity-50 cursor-pointer"
         aria-label="Settings"
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

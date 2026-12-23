@@ -2,40 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── CSS Custom Properties (design tokens) ─────────────────────────────── */
+/* ─── CritiqueAI Pitch-Black + Electric Cobalt Design Tokens ────────────── */
 :root {
-  /* Core palette — deeply matte */
-  --color-bg:              #09090B;   /* Near-black: matte */
-  --color-surface:         #111113;   /* Cards sit on this */
-  --color-surface-raised:  #18181B;   /* Elevated cards */
+  color-scheme: dark;
+
+  --color-bg:              #030406;
+  --color-bg-deep:         #050608;
+  --color-surface:         #090B0F;
+  --color-surface-raised:  #0F131B;
   --color-border:          rgba(255,255,255,0.08);
-  --color-border-subtle:   rgba(255,255,255,0.03);
-  --color-text-primary:    #FAFAFA;
-  --color-text-secondary:  #A1A1AA;
-  --color-text-tertiary:   #9C9CA5;
+  --color-border-strong:   rgba(137,168,232,0.26);
+  --color-border-subtle:   rgba(255,255,255,0.04);
 
-  /* Accent — Electric Blue / Cyan (V2) */
-  --color-accent:          #F2C14E;   /* Cyan-500 */
-  --color-accent-mid:      #F6D27A;   /* Sky-400 */
-  --color-accent-glow:     rgba(242,193,78,0.25);
-  --color-accent-surface:  rgba(242,193,78,0.08);
+  --color-text-primary:    #F3F5F8;
+  --color-text-muted-word: #8E96A4;
+  --color-text-secondary:  #9AA2B0;
+  --color-text-tertiary:   #7C8594;
 
-  /* Severity — semantic */
+  /* Kinetic cobalt + silver highlights */
+  --color-accent:          #5E8BFF;
+  --color-accent-mid:      #89A8E8;
+  --color-silver:          #E6EDF7;
+  --color-silver-dim:      #B8C5D6;
+  --color-accent-glow:     rgba(94,139,255,0.28);
+  --color-accent-surface:  rgba(94,139,255,0.10);
+
+  /* Severity tokens */
   --color-critical-text:   #FCA5A5;
   --color-critical-bg:     rgba(239,68,68,0.12);
-  --color-critical-border: rgba(239,68,68,0.25);
+  --color-critical-border: rgba(239,68,68,0.26);
   --color-major-text:      #FCD34D;
   --color-major-bg:        rgba(245,158,11,0.12);
-  --color-major-border:    rgba(245,158,11,0.25);
+  --color-major-border:    rgba(245,158,11,0.26);
   --color-minor-text:      #6EE7B7;
   --color-minor-bg:        rgba(16,185,129,0.10);
-  --color-minor-border:    rgba(16,185,129,0.20);
-  --color-suggestion-text: #F9E3A8;
-  --color-suggestion-bg:   rgba(242,193,78,0.10);
-  --color-suggestion-border: rgba(242,193,78,0.20);
+  --color-minor-border:    rgba(16,185,129,0.22);
+  --color-suggestion-text: #BAE6FD;
+  --color-suggestion-bg:   rgba(94,139,255,0.12);
+  --color-suggestion-border: rgba(94,139,255,0.28);
 
   /* Layout */
-  --max-content:       1120px;
+  --max-content:       1200px;
   --pad-desktop:       40px;
   --pad-mobile:        20px;
 
@@ -45,7 +52,6 @@
   --ease-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* ─── Base Reset ─────────────────────────────────────────────────────────── */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -53,6 +59,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  background-color: var(--color-bg);
 }
 
 body {
@@ -65,24 +72,21 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ─── Selection ──────────────────────────────────────────────────────────── */
 ::selection {
-  background: rgba(242,193,78, 0.35);
+  background: rgba(94,139,255,0.35);
   color: #fff;
 }
 
-/* ─── Scrollbar — subtle, branded ───────────────────────────────────────── */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-track { background: #030406; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255,255,255,0.10);
+  background: rgba(137,168,232,0.18);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255,255,255,0.18);
+  background: rgba(94,139,255,0.4);
 }
 
-/* ─── Focus Rings — always visible, never removed ───────────────────────── */
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
@@ -93,20 +97,19 @@ body {
   outline: none;
 }
 
-/* ─── Typography ─────────────────────────────────────────────────────────── */
-/* Display — the hero wordmark */
-.text-display {
-  font-size: clamp(52px, 8vw, 96px);
+/* ─── Typography Helpers ─────────────────────────────────────────────────── */
+.font-display-condensed {
+  font-family: var(--font-barlow), 'Barlow Condensed', sans-serif;
   font-weight: 700;
-  line-height: 0.92;
-  letter-spacing: -0.04em;
-  color: var(--color-text-primary);
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
 }
 
 .text-h1 {
   font-size: clamp(28px, 4vw, 44px);
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.06;
   letter-spacing: -0.025em;
 }
 
@@ -127,48 +130,43 @@ body {
 .text-body { font-size: 15px; line-height: 1.65; color: var(--color-text-secondary); }
 .text-small { font-size: 13px; line-height: 1.5; color: var(--color-text-tertiary); }
 .text-label {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--color-text-tertiary);
 }
 .text-mono {
-  font-family: 'JetBrains Mono', Menlo, monospace;
+  font-family: var(--font-mono), 'JetBrains Mono', Menlo, monospace;
   font-size: 12px;
   font-weight: 500;
   line-height: 1.4;
 }
 
-/* ─── Layout Utilities ───────────────────────────────────────────────────── */
-.content-container {
-  max-width: var(--max-content);
-  margin: 0 auto;
-  padding: 0 var(--pad-desktop);
+@layer components {
+  .content-container {
+    max-width: var(--max-content);
+    margin: 0 auto;
+    padding-left: var(--pad-desktop);
+    padding-right: var(--pad-desktop);
+  }
+
+  @media (max-width: 768px) {
+    .content-container {
+      padding-left: var(--pad-mobile);
+      padding-right: var(--pad-mobile);
+    }
+  }
 }
 
-@media (max-width: 768px) {
-  .content-container { padding: 0 var(--pad-mobile); }
-}
-
-/* ─── Premium surface styles ─────────────────────────────────────────────── */
-
-/* Glass card — used for elevated surfaces */
 .surface-glass {
-  background: rgba(255,255,255,0.03);
+  background: rgba(9,11,15,0.82);
   border: 1px solid var(--color-border);
 }
 
-/* Inset surface — used for inputs, dropzones */
 .surface-inset {
-  background: rgba(0,0,0,0.3);
+  background: rgba(3,4,6,0.65);
   border: 1px solid var(--color-border);
-}
-
-/* Glow ring effect for the accent color */
-.glow-accent {
-  box-shadow:
-    0 0 0 1px var(--color-accent),
-    0 0 20px var(--color-accent-glow),
-    0 0 40px transparent;
 }
 
 /* ─── Severity Badges ────────────────────────────────────────────────────── */
@@ -196,103 +194,34 @@ body {
   border: 1px solid var(--color-suggestion-border);
 }
 
-/* ─── Gradient text ──────────────────────────────────────────────────────── */
-.text-gradient {
-  background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.7) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
 .text-gradient-accent {
-  background: linear-gradient(135deg, #F9DC92 0%, #F2C14E 50%, #C99A2E 100%);
+  background: linear-gradient(135deg, #E6EDF7 0%, #89A8E8 52%, #5E8BFF 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* ─── Divider ────────────────────────────────────────────────────────────── */
 .divider {
   height: 1px;
   background: linear-gradient(to right, transparent, var(--color-border), transparent);
 }
 
-/* ─── Reduced Motion ─────────────────────────────────────────────────────── */
+/* ─── Marquee Strip ──────────────────────────────────────────────────────── */
+@keyframes brand-marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-brand-marquee {
+  animation: brand-marquee 26s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* ─── Tailwind animation keyframes (used by tailwind config) ─────────────── */
-@keyframes card-reveal {
-  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
-  to   { opacity: 1; transform: translateY(0);    filter: blur(0px); }
-}
-
-@keyframes fade-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-@keyframes shimmer {
-  0%   { background-position: -200% center; }
-  100% { background-position:  200% center; }
-}
-
-/* ─── Shimmer effect — for loading states ───────────────────────────────── */
-.shimmer {
-  background: linear-gradient(
-    90deg,
-    rgba(255,255,255,0.02) 0%,
-    rgba(255,255,255,0.06) 50%,
-    rgba(255,255,255,0.02) 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.8s ease-in-out infinite;
-}
-
-/* ─── Scan beam — for analysis loading state ────────────────────────────── */
-@keyframes scan-beam {
-  0%   { transform: translateY(-100%); opacity: 0; }
-  10%  { opacity: 1; }
-  90%  { opacity: 1; }
-  100% { transform: translateY(100vh); opacity: 0; }
-}
-
-.scan-beam {
-  animation: scan-beam 2.2s var(--ease-smooth) infinite;
-}
-
-/* ─── Pulse ring — for the score circle ─────────────────────────────────── */
-@keyframes pulse-ring {
-  0%   { transform: scale(0.95); box-shadow: 0 0 0 0 var(--color-accent-glow); }
-  70%  { transform: scale(1);    box-shadow: 0 0 0 10px transparent; }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 transparent; }
-}
-
-.pulse-ring { animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite; }
-
-/* ─── Upload zone breathing border ──────────────────────────────────────── */
-@keyframes border-breathe {
-  0%, 100% { border-color: rgba(255,255,255,0.08); }
-  50%       { border-color: rgba(242,193,78,0.3); }
-}
-
-.border-breathe {
-  animation: border-breathe 3s ease-in-out infinite;
-}
-
-/* ─── Connector line draw ────────────────────────────────────────────────── */
-@keyframes draw-line {
-  from { stroke-dashoffset: 100; }
-  to   { stroke-dashoffset: 0; }
-}
-
-.draw-line {
-  animation: draw-line 0.5s var(--ease-smooth) forwards;
 }
 
 /* ── Play-once motion ─────────────────────────────────── */

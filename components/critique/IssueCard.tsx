@@ -24,40 +24,42 @@ export const IssueCard: React.FC<IssueCardProps> = ({
   let paddingClass = 'p-4';
   let titleClass = 'text-[14px]';
   let bodyClass = 'text-[13px]';
-  let borderClass = 'border-[rgba(255,255,255,0.07)]';
-  let bgClass = 'bg-[rgba(255,255,255,0.02)]';
+  let borderClass = 'border-[rgba(255,255,255,0.08)]';
+  let bgClass = 'bg-[#090B0F]/92';
 
   switch (issue.severity) {
     case 'critical':
       paddingClass = 'p-6';
       titleClass = 'text-[16px] font-bold';
       bodyClass = 'text-[14px]';
-      borderClass = 'border-[rgba(239,68,68,0.2)]';
-      bgClass = 'bg-[rgba(239,68,68,0.05)]';
+      borderClass = 'border-[rgba(239,68,68,0.28)]';
+      bgClass = 'bg-[#120A0C]/95';
       break;
     case 'major':
       paddingClass = 'p-5';
       titleClass = 'text-[15px] font-semibold';
       bodyClass = 'text-[13.5px]';
+      bgClass = 'bg-[#090B0F]/92';
       break;
     case 'minor':
       paddingClass = 'p-4';
       titleClass = 'text-[14px] font-medium';
       bodyClass = 'text-[13px]';
+      bgClass = 'bg-[#090B0F]/90';
       break;
     case 'suggestion':
       paddingClass = 'p-3 py-2.5';
       titleClass = 'text-[13px] font-normal';
-      bodyClass = 'text-[12px] opacity-80';
-      borderClass = 'border-transparent';
-      bgClass = 'bg-transparent';
+      bodyClass = 'text-[12px] opacity-85';
+      borderClass = 'border-white/[0.06]';
+      bgClass = 'bg-[#090B0F]/80';
       break;
   }
 
   // Highlight override
   if (isHighlighted) {
-    borderClass = 'border-[rgba(242,193,78,0.50)] shadow-[0_0_0_1px_rgba(242,193,78,0.20)]';
-    bgClass = 'bg-[rgba(242,193,78,0.06)]';
+    borderClass = 'border-[rgba(94,139,255,0.55)] shadow-[0_0_0_1px_rgba(94,139,255,0.24)]';
+    bgClass = 'bg-[#0D1322]/95';
   }
 
   return (
@@ -126,7 +128,7 @@ export const IssueCard: React.FC<IssueCardProps> = ({
           </div>
         )}
         <div>
-          <dt className="text-label text-[#F2C14E] mb-0.5">Fix</dt>
+          <dt className="text-label text-[#89A8E8] mb-0.5">Fix</dt>
           <dd className="text-[#E4E4E7] leading-relaxed">{issue.fix}</dd>
         </div>
       </dl>
