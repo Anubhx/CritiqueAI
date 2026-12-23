@@ -5,17 +5,17 @@
 
 import type { CritiqueReport, CritiqueIssue, Severity } from '@/types/critique';
 
-const SEVERITY_EMOJI: Record<Severity, string> = {
-  critical: '🔴 Critical',
-  major: '🟠 Major',
-  minor: '🟡 Minor',
-  suggestion: '🟢 Suggestion',
+const SEVERITY_LABEL: Record<Severity, string> = {
+  critical: 'Critical',
+  major: 'Major',
+  minor: 'Minor',
+  suggestion: 'Suggestion',
 };
 
 function formatIssue(issue: CritiqueIssue, index: number): string {
   return `### ${index + 1}. ${issue.title}
 
-**Severity**: ${SEVERITY_EMOJI[issue.severity]}  
+**Severity**: ${SEVERITY_LABEL[issue.severity]}  
 **Category**: ${issue.category}  
 **Heuristic / Criterion**: \`${issue.heuristic}\`  
 **Location**: ${issue.location_hint}

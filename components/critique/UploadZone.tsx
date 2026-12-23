@@ -122,11 +122,11 @@ export const UploadZone: React.FC<UploadZoneProps> = ({
         animate={reduced ? {} : {
           scale: dropped ? 1.01 : dragOver ? 1.005 : 1,
           y: dragOver ? -2 : 0,
-          borderColor: dragOver ? 'rgba(6,182,212,0.4)' : 'rgba(255,255,255,0.08)',
-          backgroundColor: dragOver ? 'rgba(6,182,212,0.04)' : 'rgba(0,0,0,0.3)',
+          borderColor: dragOver ? 'rgba(242,193,78,0.4)' : 'rgba(255,255,255,0.08)',
+          backgroundColor: dragOver ? 'rgba(242,193,78,0.04)' : 'rgba(0,0,0,0.3)',
         }}
         transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-        className="relative flex flex-col items-center justify-center gap-4 min-h-[180px] rounded-2xl cursor-pointer border overflow-hidden backdrop-blur-md shadow-card hover:shadow-card-hover transition-shadow duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111113]"
+        className="relative flex flex-col items-center justify-center gap-4 min-h-[180px] rounded-2xl cursor-pointer border overflow-hidden shadow-card hover:shadow-card-hover transition-shadow duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2C14E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111113]"
       >
         <AnimatedBorder className="opacity-50" />
         
@@ -144,7 +144,7 @@ export const UploadZone: React.FC<UploadZoneProps> = ({
         <motion.div
           animate={reduced ? {} : { y: dragOver ? -4 : 0 }}
           transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-          className={`relative z-10 flex items-center justify-center w-12 h-12 rounded-xl border ${dragOver ? 'border-[#06B6D4] bg-[rgba(6,182,212,0.1)] text-[#38BDF8]' : 'border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.03)] text-[#A1A1AA]'}`}
+          className={`relative z-10 flex items-center justify-center w-12 h-12 rounded-xl border ${dragOver ? 'border-[#F2C14E] bg-[rgba(242,193,78,0.1)] text-[#F6D27A]' : 'border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.03)] text-[#A1A1AA]'}`}
           style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.1)' }}
         >
           <AnimatePresence mode="wait">
@@ -192,7 +192,7 @@ export const UploadZone: React.FC<UploadZoneProps> = ({
                 className="text-[14px] font-medium text-[#A1A1AA]"
               >
                 {dragOver ? 'Drop screenshot here' : 'Drop screenshot, paste, or '}
-                {!dragOver && <span className="text-[#38BDF8] font-medium cursor-pointer">browse</span>}
+                {!dragOver && <span className="text-[#F6D27A] font-medium cursor-pointer">browse</span>}
               </motion.p>
             )}
           </AnimatePresence>
@@ -206,7 +206,7 @@ export const UploadZone: React.FC<UploadZoneProps> = ({
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               className="absolute inset-0 rounded-2xl pointer-events-none"
-              style={{ boxShadow: '0 0 40px rgba(6,182,212,0.2) inset, 0 0 0 1px #06B6D4 inset' }}
+              style={{ boxShadow: '0 0 40px rgba(242,193,78,0.2) inset, 0 0 0 1px #F2C14E inset' }}
               aria-hidden="true"
             />
           )}

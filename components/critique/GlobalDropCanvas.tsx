@@ -165,8 +165,8 @@ export const GlobalDropCanvas: React.FC<GlobalDropCanvasProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="absolute inset-0 pointer-events-none border border-[rgba(6,182,212,0.4)]"
-            style={{ background: 'radial-gradient(circle at center, rgba(6,182,212,0.12) 0%, transparent 600px)' }}
+            className="absolute inset-0 pointer-events-none border border-[rgba(242,193,78,0.4)]"
+            style={{ background: 'radial-gradient(circle at center, rgba(242,193,78,0.12) 0%, transparent 600px)' }}
           />
         )}
       </AnimatePresence>
@@ -179,7 +179,7 @@ export const GlobalDropCanvas: React.FC<GlobalDropCanvasProps> = ({
           transition={{ type: 'spring', stiffness: 300, damping: 25 }}
         >
           {dragOver ? (
-            <span className="text-[#06B6D4]">Drop to analyze</span>
+            <span className="text-[#F2C14E]">Drop to analyze</span>
           ) : (
             'Drop a screenshot'
           )}
@@ -194,14 +194,14 @@ export const GlobalDropCanvas: React.FC<GlobalDropCanvasProps> = ({
           <span>or</span>
           <button 
             onClick={() => fileInputRef.current?.click()}
-            className="text-[#E4E4E7] hover:text-[#06B6D4] transition-colors underline decoration-[rgba(255,255,255,0.2)] underline-offset-4 hover:decoration-[#06B6D4]"
+            className="text-[#E4E4E7] hover:text-[#F2C14E] transition-colors underline decoration-[rgba(255,255,255,0.2)] underline-offset-4 hover:decoration-[#F2C14E]"
           >
             browse files
           </button>
           <span>/</span>
           <button 
             onClick={onUrlInputTrigger}
-            className="text-[#E4E4E7] hover:text-[#06B6D4] transition-colors underline decoration-[rgba(255,255,255,0.2)] underline-offset-4 hover:decoration-[#06B6D4]"
+            className="text-[#E4E4E7] hover:text-[#F2C14E] transition-colors underline decoration-[rgba(255,255,255,0.2)] underline-offset-4 hover:decoration-[#F2C14E]"
           >
             paste website URL
           </button>
@@ -211,7 +211,7 @@ export const GlobalDropCanvas: React.FC<GlobalDropCanvasProps> = ({
         <motion.p
           className="text-white font-normal pointer-events-none mt-[32px] text-center"
           style={{ fontSize: 13 }}
-          animate={{ opacity: dragOver ? 0 : 0.28, y: dragOver ? 10 : 0 }}
+          animate={{ opacity: dragOver ? 0 : 0.65, y: dragOver ? 10 : 0 }}
           transition={{ duration: 0.2 }}
         >
           Checks contrast, hierarchy, tap targets, and 9 other heuristics
