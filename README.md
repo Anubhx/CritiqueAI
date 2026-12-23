@@ -1,36 +1,77 @@
-<p align="center"><img src="public/logo.svg" alt="" width="80" height="80"></p>
+<p align="center"><img src="public/logo.svg" alt="CritiqueAI logo" width="80" height="80"></p>
 
-<div align="center">
-  # 🎯 CritiqueAI — Instant AI UX & Accessibility Audit Engine
+<h1 align="center">🎯 CritiqueAI — Instant AI UX &amp; Accessibility Audit Engine</h1>
 
-  **Upload a screenshot or paste a live URL — get severity-rated heuristic audits, WCAG 2.1 AA compliance checks, and concrete design fixes in seconds.**
+<p align="center">
+  <strong>Upload a screenshot or paste a live URL — get severity-rated heuristic audits, WCAG 2.1 AA compliance checks, and concrete design fixes in seconds.</strong>
+</p>
 
-  [![Next.js](https://img.shields.io/badge/Next.js-14%20App%20Router-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
-  [![Gemini](https://img.shields.io/badge/Google_Gemini-2.5_Flash-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev/)
-  [![Playwright](https://img.shields.io/badge/Playwright-Headless_Capture-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)](https://playwright.dev/)
-  [![Supabase](https://img.shields.io/badge/Supabase-Postgres_%26_Storage-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/)
-  [![Three.js](https://img.shields.io/badge/Three.js-R3F_Visuals-black?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org/)
-  [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+<p align="center">
+  <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-14%20App%20Router-black?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" /></a>
+  <a href="https://ai.google.dev/"><img src="https://img.shields.io/badge/Google_Gemini-2.5_Flash-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Google Gemini" /></a>
+  <a href="https://playwright.dev/"><img src="https://img.shields.io/badge/Playwright-Headless_Capture-2EAD33?style=for-the-badge&logo=playwright&logoColor=white" alt="Playwright" /></a>
+  <a href="https://supabase.com/"><img src="https://img.shields.io/badge/Supabase-Postgres_%26_Storage-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" /></a>
+  <a href="https://threejs.org/"><img src="https://img.shields.io/badge/Three.js-R3F_Visuals-black?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Three.js" /></a>
+  <a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/TailwindCSS-v3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" /></a>
+</p>
 
-  [Live Demo](https://critiqueai.vercel.app) · [Evaluation Criteria](#-evaluation-framework) · [Architecture](#-architecture) · [Quick Start](#-quick-start)
-</div>
+<p align="center">
+  <a href="https://critiqueai.vercel.app">Live Demo</a> &middot;
+  <a href="#-evaluation-framework">Evaluation Criteria</a> &middot;
+  <a href="#-architecture">Architecture</a> &middot;
+  <a href="#-quick-start">Quick Start</a>
+</p>
 
 ## Demo
 
-Recorded on a local build with sample data. Sign-in and AI responses are stand-ins, so no real account or document appears.
+<p align="center">
+  <em>Recorded on a local production build with deterministic sample outputs — every tile showcases live transitions, scanner sweeps, score reveal, and interactive annotation pins.</em>
+</p>
 
-### The drop zone and what the review looks for
+<table width="100%">
+  <tr>
+    <td width="52%" align="center" valign="top">
+      <img src="assets/demo/01-hero-url-drawer.gif" alt="Global drop canvas and animated URL capture drawer" width="100%" />
+      <br />
+      <sub><strong>01 &middot; Global Canvas &amp; URL Capture</strong> — Drop anywhere, paste with <code>&#8984;V</code>, or enter a public URL</sub>
+    </td>
+    <td width="48%" align="center" valign="top">
+      <img src="assets/demo/02-mode-selector.gif" alt="Interactive critique mode switcher" width="100%" />
+      <br />
+      <sub><strong>02 &middot; Audit Mode Selector</strong> — Spring switcher across Quick Scan, Accessibility, Mobile UX &amp; Full Audit</sub>
+    </td>
+  </tr>
+</table>
 
-![The drop zone and what the review looks for](docs/media/critique-home.gif)
+<table width="100%">
+  <tr>
+    <td width="46%" align="center" valign="top">
+      <img src="assets/demo/03-cinematic-scanner.gif" alt="Cinematic laser scanner loading state" width="100%" />
+      <br />
+      <sub><strong>03 &middot; Cinematic Scanner Reveal</strong> — Blur-out morph into the amber laser scan during capture &amp; review</sub>
+    </td>
+    <td width="54%" align="center" valign="top">
+      <img src="assets/demo/04-score-and-pins.gif" alt="Score ring count-up animation and interactive annotated screenshot pins" width="100%" />
+      <br />
+      <sub><strong>04 &middot; Score Ring &amp; Annotated Pins</strong> — Count-up radial gauge paired with synchronized issue markers</sub>
+    </td>
+  </tr>
+</table>
 
-[4K video](docs/media/critique-home-4k.mp4)
-
-### Dropping a screenshot and reading the report
-
-![Dropping a screenshot and reading the report](docs/media/critique-report.gif)
-
-[4K video](docs/media/critique-report-4k.mp4)
-
+<table width="100%">
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/demo/05-pinned-anatomy.gif" alt="Below-fold sequential diagnostic pin anatomy" width="100%" />
+      <br />
+      <sub><strong>05 &middot; Problem Anatomy Breakdown</strong> — Sequenced callouts for contrast, CTA hierarchy, and tap targets</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/demo/06-modes-and-faq.gif" alt="Evaluation criteria rows and expandable FAQ accordion" width="100%" />
+      <br />
+      <sub><strong>06 &middot; Evaluation Modes &amp; FAQ</strong> — Clear capability specs and privacy/capture boundaries</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -55,12 +96,12 @@ Every design evaluated by CritiqueAI is scored across 3 rigorous industry standa
 
 ## ⚡ Key Capabilities
 
-- 🌐 **Automated Live URL Rendering:** Paste any public web address — serverless Playwright with `@sparticuz/chromium-min` renders the page at full desktop/mobile viewport on Vercel edge.
-- 🖼 **Direct Screenshot Upload:** Drag-and-drop desktop or mobile UI mockups directly (PNG/JPG/WebP up to 10MB).
-- 🏷 **Severity-Ranked Findings:** Issues categorized into `Critical (Blocker)`, `High (Major UX Friction)`, `Medium (Polish/Standardization)`, and `Low (Cosmetic/Enhancement)`.
-- 🛠 **Actionable Code & Design Fixes:** Provides concrete CSS, HTML attributes (ARIA), and Figma design token specifications for every identified flaw.
-- 🔄 **Fault-Tolerant Key Rotation:** Built-in multi-key distributor for Google Gemini API to eliminate rate-limit throttling in production.
-- 💾 **Persistent Shareable Audit Reports:** Stored in Supabase Postgres with signed storage URLs for public team sharing.
+- **Automated Live URL Rendering:** Paste any public web address — serverless Playwright with `@sparticuz/chromium-min` renders the page at desktop or mobile viewport on Vercel, while blocking private/internal network addresses.
+- **Direct Screenshot Upload:** Drag-and-drop, pick, or clipboard-paste (`⌘V`) desktop or mobile UI mockups directly (PNG/JPG/WebP up to 10MB).
+- **Severity-Ranked Findings:** Issues categorized into `Critical (Blocker)`, `Major`, `Minor`, and `Suggestion`.
+- **Actionable Code & Design Fixes:** Concrete CSS, ARIA attributes, and layout specifications for every identified flaw.
+- **Fault-Tolerant Key Rotation:** Built-in multi-key distributor for Google Gemini API to eliminate rate-limit throttling in production.
+- **Persistent Shareable Audit Reports:** Stored in Supabase Postgres with signed storage URLs for team sharing and Markdown export.
 
 ---
 
@@ -115,29 +156,21 @@ npm install
 ```
 
 ### 2. Configure Environment
-Create `.env.local`:
+Copy `.env.example` to `.env.local`:
 ```env
-# Google Gemini Vision Keys (comma-separated for auto-rotation)
-GEMINI_API_KEYS=AIzaSyA...,AIzaSyB...
+# Google Gemini Vision Keys (round-robin rotation)
+GEMINI_API_KEY_1=your_first_gemini_key
+GEMINI_API_KEY_2=your_second_gemini_key
 
 # Supabase Configuration
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
-SUPABASE_SERVICE_ROLE_KEY=eyJ...
+SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
 ```
 
 ### 3. Run Development Server
 ```bash
 npm run dev
 ```
-
----
-
-## 💼 Resume Highlights (Google XYZ Formula)
-
-- **Designed and developed an automated UX/a11y audit engine** using Next.js 14, Playwright serverless rendering, and Google Gemini Vision, evaluating designs across Nielsen Heuristics and WCAG 2.1 AA standards.
-- **Engineered an automated headless screenshot pipeline** on Vercel serverless with `@sparticuz/chromium-min`, cutting full-page audit latency to under 4.5 seconds.
-- **Built an intelligent multi-key rotation layer** for Gemini API to ensure 99.9% uptime and zero throttling during high-throughput audit generation.
 
 ---
 
