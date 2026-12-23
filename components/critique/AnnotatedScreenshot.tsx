@@ -131,7 +131,7 @@ export const AnnotatedScreenshot: React.FC<AnnotatedScreenshotProps> = ({
                   animate={{ scale: 2, opacity: 0 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.6, repeat: Infinity }}
-                  style={{ backgroundColor: '#F2C14E' }}
+                  style={{ backgroundColor: '#5E8BFF' }}
                   aria-hidden="true"
                 />
               )}
@@ -141,13 +141,13 @@ export const AnnotatedScreenshot: React.FC<AnnotatedScreenshotProps> = ({
             <motion.div
               animate={{
                 scale: isHighlighted ? 1.25 : 1,
-                backgroundColor: isHighlighted ? '#F2C14E' : 'rgba(242,193,78,0.85)',
+                backgroundColor: isHighlighted ? '#5E8BFF' : 'rgba(94,139,255,0.92)',
               }}
               transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-              className="w-6 h-6 rounded-full border-2 border-white/20 flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.5)]"
+              className="w-6 h-6 rounded-full border-2 border-[#E6EDF7]/45 flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.6)]"
               style={{ backdropFilter: 'blur(4px)' }}
             >
-              <span className="text-[10px] font-bold text-white leading-none">{marker.index}</span>
+              <span className="text-[10px] font-bold text-[#030406] leading-none">{marker.index}</span>
             </motion.div>
           </motion.button>
         );
@@ -161,8 +161,8 @@ export const AnnotatedScreenshot: React.FC<AnnotatedScreenshotProps> = ({
       >
         <defs>
           <linearGradient id="line-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#F2C14E" stopOpacity="0.7" />
-            <stop offset="100%" stopColor="#F2C14E" stopOpacity="0" />
+            <stop offset="0%" stopColor="#5E8BFF" stopOpacity="0.85" />
+            <stop offset="100%" stopColor="#5E8BFF" stopOpacity="0" />
           </linearGradient>
         </defs>
         {markers.map((marker) => {

@@ -141,7 +141,7 @@ export const GlobalDropCanvas: React.FC<GlobalDropCanvasProps> = ({
 
   return (
     <motion.div
-      className="absolute inset-0 z-0 flex items-center justify-center"
+      className="relative flex flex-col items-center justify-center rounded-2xl border border-white/[0.09] bg-[#090B0F]/85 backdrop-blur-md px-6 py-14 sm:px-12 sm:py-16 shadow-[0_24px_80px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.06)] overflow-hidden"
       onDragEnter={handleDragEnter}
       onDragLeave={handleDragLeave}
       onDragOver={handleDragOver}
@@ -157,8 +157,6 @@ export const GlobalDropCanvas: React.FC<GlobalDropCanvasProps> = ({
         tabIndex={-1}
       />
 
-
-
       {/* Background Glow on Drag Over */}
       <AnimatePresence>
         {dragOver && (
@@ -167,43 +165,49 @@ export const GlobalDropCanvas: React.FC<GlobalDropCanvasProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="absolute inset-0 pointer-events-none border border-[rgba(242,193,78,0.4)]"
-            style={{ background: 'radial-gradient(circle at center, rgba(242,193,78,0.12) 0%, transparent 600px)' }}
+            className="absolute inset-0 pointer-events-none border border-[rgba(94,139,255,0.55)] rounded-2xl"
+            style={{ background: 'radial-gradient(circle at center, rgba(94,139,255,0.16) 0%, transparent 65%)' }}
           />
         )}
       </AnimatePresence>
 
-      <div className="relative z-10 flex flex-col items-center justify-center -translate-y-10">
-        {/* Primary Affordance */}
-        <motion.h1 
-          className="text-[32px] md:text-[40px] font-medium text-[#FAFAFA] tracking-tight mb-6"
-          animate={{ y: dragOver ? -10 : 0, scale: dragOver ? 1.05 : 1 }}
+      <div className="relative z-10 flex flex-col items-center justify-center text-center">
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7C8594] mb-4">
+          [ LIVE AUDIT STUDIO &middot; &#8984;V PASTE ]
+        </p>
+
+        {/* Primary Affordance (h2 to preserve single page h1 in Hero) */}
+        <motion.h2
+          className="font-display-vexon text-[clamp(32px,4.5vw,52px)] text-[#F3F5F8] tracking-tight mb-5"
+          animate={{ y: dragOver ? -8 : 0, scale: dragOver ? 1.04 : 1 }}
           transition={{ type: 'spring', stiffness: 300, damping: 25 }}
         >
           {dragOver ? (
-            <span className="text-[#F2C14E]">Drop to analyze</span>
+            <span className="text-[#89A8E8]">DROP TO ANALYZE</span>
           ) : (
-            'Drop a screenshot'
+            'DROP A SCREENSHOT'
           )}
-        </motion.h1>
+        </motion.h2>
 
         {/* Secondary Affordances */}
-        <motion.div 
-          className="flex items-center gap-3 text-[14px] text-[#A1A1AA] font-medium"
+        <motion.div
+          className="flex items-center gap-3 text-[14px] text-[#9AA2B0] font-medium"
           animate={{ opacity: dragOver ? 0 : 1, y: dragOver ? 10 : 0 }}
           transition={{ duration: 0.2 }}
         >
           <span>or</span>
-          <button 
+          <button
+            type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="text-[#E4E4E7] hover:text-[#F2C14E] transition-colors underline decoration-[rgba(255,255,255,0.2)] underline-offset-4 hover:decoration-[#F2C14E]"
+            className="text-[#E6EDF7] hover:text-[#5E8BFF] transition-colors underline decoration-[rgba(137,168,232,0.35)] underline-offset-4 hover:decoration-[#5E8BFF] cursor-pointer"
           >
             browse files
           </button>
           <span>/</span>
-          <button 
+          <button
+            type="button"
             onClick={onUrlInputTrigger}
-            className="text-[#E4E4E7] hover:text-[#F2C14E] transition-colors underline decoration-[rgba(255,255,255,0.2)] underline-offset-4 hover:decoration-[#F2C14E]"
+            className="text-[#E6EDF7] hover:text-[#5E8BFF] transition-colors underline decoration-[rgba(137,168,232,0.35)] underline-offset-4 hover:decoration-[#5E8BFF] cursor-pointer"
           >
             paste website URL
           </button>
@@ -211,9 +215,8 @@ export const GlobalDropCanvas: React.FC<GlobalDropCanvasProps> = ({
 
         {/* Hint Text */}
         <motion.p
-          className="text-white font-normal pointer-events-none mt-[32px] text-center px-4"
-          style={{ fontSize: 13 }}
-          animate={{ opacity: dragOver ? 0 : 0.65, y: dragOver ? 10 : 0 }}
+          className="text-[#9AA2B0] font-normal pointer-events-none mt-6 text-center px-4 text-[13px]"
+          animate={{ opacity: dragOver ? 0 : 0.85, y: dragOver ? 10 : 0 }}
           transition={{ duration: 0.2 }}
         >
           Checks contrast, hierarchy, tap targets, and 9 other heuristics
@@ -222,7 +225,7 @@ export const GlobalDropCanvas: React.FC<GlobalDropCanvasProps> = ({
         {/* Themed Recruiter Interactive Demo Trigger (Zero API keys used) */}
         {onDemoTrigger && (
           <motion.div
-            className="mt-7 flex flex-col items-center gap-2"
+            className="mt-8 flex flex-col items-center gap-2"
             animate={{ opacity: dragOver ? 0 : 1, y: dragOver ? 10 : 0 }}
             transition={{ duration: 0.2 }}
           >
@@ -231,20 +234,20 @@ export const GlobalDropCanvas: React.FC<GlobalDropCanvasProps> = ({
               onClick={onDemoTrigger}
               className={[
                 'group relative inline-flex items-center gap-2.5 rounded-full px-5 py-2.5',
-                'bg-[#111113] border border-[rgba(242,193,78,0.34)] text-[#FAFAFA]',
-                'shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_12px_30px_-10px_rgba(0,0,0,0.8)]',
-                'hover:border-[#F2C14E] hover:bg-[rgba(242,193,78,0.10)]',
+                'bg-[#0F131B] border border-[rgba(94,139,255,0.42)] text-[#F3F5F8]',
+                'shadow-[inset_0_1px_0_rgba(230,237,247,0.08),0_12px_30px_-10px_rgba(0,0,0,0.85)]',
+                'hover:border-[#89A8E8] hover:bg-[rgba(94,139,255,0.16)]',
                 'transition-all duration-200 cursor-pointer text-[13px] font-medium tracking-tight',
               ].join(' ')}
             >
               <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                 {!reduced && (
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F2C14E] opacity-75" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#5E8BFF] opacity-75" />
                 )}
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#F2C14E]" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#5E8BFF]" />
               </span>
               <span>Try Interactive Demo</span>
-              <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-[rgba(242,193,78,0.12)] text-[#F6D27A] border border-[rgba(242,193,78,0.22)]">
+              <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-[rgba(94,139,255,0.14)] text-[#E6EDF7] border border-[rgba(137,168,232,0.28)]">
                 No API key needed
               </span>
             </button>

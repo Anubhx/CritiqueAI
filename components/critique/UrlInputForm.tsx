@@ -95,10 +95,10 @@ export const UrlInputForm: React.FC<UrlInputFormProps> = ({
               style={{
                 background: validationError
                   ? 'rgba(239,68,68,0.15)'
-                  : 'rgba(242,193,78,0.12)',
+                  : 'rgba(94,139,255,0.14)',
                 boxShadow: validationError
                   ? '0 0 0 1.5px rgba(239,68,68,0.50)'
-                  : '0 0 0 1.5px rgba(242,193,78,0.50)',
+                  : '0 0 0 1.5px rgba(94,139,255,0.55)',
                 borderRadius: '12px',
               }}
               aria-hidden="true"

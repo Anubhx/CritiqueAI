@@ -84,7 +84,7 @@ export const CritiqueReportView: React.FC<CritiqueReportViewProps> = ({
             UX Critique
           </h2>
           {/* Mode badge */}
-          <span className="text-[11px] font-semibold tracking-wide px-2.5 py-1 rounded bg-[rgba(242,193,78,0.12)] border border-[rgba(242,193,78,0.30)] text-[#F2C14E]">
+          <span className="text-[11px] font-mono tracking-wide px-2.5 py-1 rounded bg-[rgba(94,139,255,0.12)] border border-[rgba(94,139,255,0.34)] text-[#89A8E8]">
             {MODE_LABELS[report.mode] ?? report.mode}
           </span>
           {/* Issue count */}
@@ -190,12 +190,12 @@ export const CritiqueReportView: React.FC<CritiqueReportViewProps> = ({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.65, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="rounded-xl border border-[rgba(242,193,78,0.30)] bg-[rgba(242,193,78,0.06)] p-4"
+            className="rounded-xl border border-[rgba(94,139,255,0.34)] bg-[rgba(94,139,255,0.07)] p-4"
           >
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-label text-[#F2C14E]">Priority fix</span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#89A8E8]">[ PRIORITY FIX ]</span>
             </div>
-            <p className="text-[14px] text-[#E4E4E7] leading-relaxed">{report.priority_fix}</p>
+            <p className="text-[14px] text-[#F3F5F8] leading-relaxed">{report.priority_fix}</p>
           </motion.div>
 
         </div>
