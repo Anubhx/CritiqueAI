@@ -21,7 +21,7 @@ export function NarrativeSection() {
             className="lg:col-span-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[#7C8594]"
           >
             <p>[ 002 / 003 ]</p>
-            <p className="mt-2 text-[#89A8E8]">[ COGNITIVE TELEMETRY ]</p>
+            <p className="mt-2 text-[#89A8E8]">[ EVALUATION METHODOLOGY ]</p>
           </motion.div>
 
           <motion.div
@@ -35,14 +35,13 @@ export function NarrativeSection() {
               id="narrative-heading"
               className="text-[clamp(24px,3.2vw,38px)] font-medium leading-[1.2] tracking-[-0.02em] text-[#F3F5F8]"
             >
-              Our technology analyzes subtle data cues, emotional patterns, and visual energy
-              signatures to generate a personalized reading just for you.
+              Every capture is evaluated against Jakob Nielsen&apos;s 10 Usability Heuristics, W3C
+              WCAG 2.1 AA thresholds, and Gestalt visual hierarchy.
             </h2>
 
             <p className="mt-6 text-[15px] leading-relaxed text-[#9AA2B0] max-w-[60ch]">
-              Every screen capture, DOM frame, and contrast vector passes through a multi-stage
-              evaluation model calibrated on Nielsen heuristics, WCAG 2.1 AA thresholds, and
-              Gestalt grouping — converting raw layout friction into ranked engineering fixes.
+              Instead of vague design opinions, CritiqueAI maps each finding directly onto your
+              screenshot with severity rankings, WCAG references, and copy-ready CSS or ARIA fixes.
             </p>
           </motion.div>
         </div>

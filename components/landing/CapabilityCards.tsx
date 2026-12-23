@@ -13,23 +13,23 @@ interface CapabilityItem {
 const CAPABILITIES: CapabilityItem[] = [
   {
     tag: '[ 01 / INGESTION ]',
-    title: 'SignalCapture',
+    title: 'URL & Screen Capture',
     description:
-      'Headless Chromium rendering and clipboard vision capture full-resolution product states across viewports in milliseconds.',
+      'Playwright Chromium renders public web pages at desktop or mobile viewports, alongside drag-and-drop and ⌘V paste.',
     kind: 'capture',
   },
   {
-    tag: '[ 02 / REASONING ]',
-    title: 'Pattern Engine',
+    tag: '[ 02 / EVALUATION ]',
+    title: 'Heuristic & A11y Engine',
     description:
-      'Cross-references visual hierarchy, WCAG luminance ratios, and 10 Usability Heuristics to pinpoint silent conversion leaks.',
+      'Scores contrast ratios, 44px tap targets, Nielsen heuristics, and visual hierarchy across Quick Scan, Full Audit, A11y, and Mobile UX.',
     kind: 'pattern',
   },
   {
-    tag: '[ 03 / EXECUTION ]',
-    title: 'Action Layer',
+    tag: '[ 03 / REMEDIATION ]',
+    title: 'Pinned Fixes & Export',
     description:
-      'Outputs pinned UI coordinates, CSS/ARIA remediation diffs, and shareable team links ready for pull requests.',
+      'Generates numbered screenshot markers, severity-ranked fix cards, one-click Markdown export, and shareable report links.',
     kind: 'action',
   },
 ];
@@ -205,10 +205,10 @@ export function CapabilityCards() {
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7C8594]">
-              [ MISSION INTELLIGENCE ]
+              [ 3-STAGE AUDIT PIPELINE ]
             </p>
             <h2 id="capabilities-heading" className="mt-2 font-display-condensed text-[clamp(30px,4vw,46px)] text-[#F3F5F8]">
-              THREE LAYERS OF SIGNAL EXECUTION
+              FROM CAPTURE TO VERIFIED FIXES
             </h2>
           </div>
           <p className="font-mono text-[11px] tracking-[0.14em] text-[#7C8594] tabular-nums">

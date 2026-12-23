@@ -38,18 +38,18 @@ export function HeroSection({ onBuildClick, onWatchDemoClick }: HeroSectionProps
             className="lg:col-span-7"
           >
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7C8594] mb-4">
-              [ AI INTELLIGENCE ]
+              [ UX &amp; ACCESSIBILITY INTELLIGENCE ]
             </p>
 
             <h1 className="font-display-condensed text-[clamp(48px,7.2vw,88px)] leading-[0.95] text-[#F3F5F8] tracking-[-0.015em]">
-              <span className="block">WHERE RAW DATA</span>
+              <span className="block">WHERE RAW SCREENS</span>
               <span className="block">
                 <span className="text-[#89A8E8] inline-block mr-2.5" aria-hidden="true">
                   &#10022;
                 </span>
-                BECOMES YOUR
+                BECOME ACTIONABLE
               </span>
-              <span className="block text-[#8E96A4]">UNFAIR ADVANTAGE</span>
+              <span className="block text-[#8E96A4]">DESIGN CLARITY</span>
             </h1>
           </motion.div>
 
@@ -68,8 +68,8 @@ export function HeroSection({ onBuildClick, onWatchDemoClick }: HeroSectionProps
               </div>
 
               <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#9AA2B0] mb-6">
-                CritiqueAI unifies interface captures, heuristic workflows, and UX telemetry signals
-                into one intelligence engine so SaaS teams can automate audits and scale smarter.
+                CritiqueAI pairs headless Playwright screen capture with multimodal Gemini Vision
+                so product teams catch contrast, hierarchy, and usability issues in seconds.
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
@@ -84,7 +84,7 @@ export function HeroSection({ onBuildClick, onWatchDemoClick }: HeroSectionProps
                   <span className="pointer-events-none absolute -top-px -right-px h-2 w-2 border-t border-r border-[#89A8E8] group-hover:border-[#5E8BFF] transition-colors" />
                   <span className="pointer-events-none absolute -bottom-px -left-px h-2 w-2 border-b border-l border-[#89A8E8] group-hover:border-[#5E8BFF] transition-colors" />
                   <span className="pointer-events-none absolute -bottom-px -right-px h-2 w-2 border-b border-r border-[#89A8E8] group-hover:border-[#5E8BFF] transition-colors" />
-                  BUILDING WITH AI
+                  LAUNCH AUDIT STUDIO
                 </button>
 
                 <button
@@ -93,7 +93,7 @@ export function HeroSection({ onBuildClick, onWatchDemoClick }: HeroSectionProps
                   className="inline-flex items-center gap-2 font-mono text-[12px] tracking-[0.06em] text-[#89A8E8] hover:text-[#E6EDF7] underline underline-offset-4 decoration-[#5E8BFF]/40 hover:decoration-[#E6EDF7] transition-colors cursor-pointer"
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-[#5E8BFF]" aria-hidden="true" />
-                  Watch Demo
+                  Run Interactive Demo
                 </button>
               </div>
             </div>

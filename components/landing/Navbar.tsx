@@ -8,9 +8,9 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'AI INTELLIGENCE', href: '#ai-intelligence' },
-  { label: 'ABOUT CRITIQUEAI', href: '#about-critique' },
-  { label: 'MISSION INTELLIGENCE', href: '#mission-intelligence' },
+  { label: 'UX INTELLIGENCE', href: '#ai-intelligence' },
+  { label: 'METHODOLOGY', href: '#about-critique' },
+  { label: 'PIPELINE', href: '#mission-intelligence' },
 ];
 
 export function Navbar({ onOpenDemo, showLandingLinks = true }: NavbarProps) {
