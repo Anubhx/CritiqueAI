@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://critiqueai.vercel.app">Live Demo</a> &middot;
+  <a href="https://critiqueaibyanubhav.vercel.app">Live Demo</a> &middot;
   <a href="#-evaluation-framework">Evaluation Criteria</a> &middot;
   <a href="#-architecture">Architecture</a> &middot;
   <a href="#-quick-start">Quick Start</a>
@@ -27,6 +27,14 @@
 <p align="center">
   <em>Recorded on a local production build with deterministic sample outputs — every tile showcases live transitions, scanner sweeps, score reveal, and interactive annotation pins.</em>
 </p>
+
+<details open>
+  <summary><strong>Full Loom-style walkthrough GIF</strong> (533 KB — end-to-end flow from mode selection &rarr; URL scan &rarr; score ring &amp; pins)</summary>
+  <br />
+  <p align="center">
+    <img src="assets/demo/critique-walkthrough.gif" alt="CritiqueAI full end-to-end Loom-style walkthrough" width="100%" />
+  </p>
+</details>
 
 <table width="100%">
   <tr>
