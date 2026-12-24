@@ -22,6 +22,12 @@
   <a href="#-quick-start">Quick Start</a>
 </p>
 
+## Launch video
+
+[![CritiqueAI launch video. Opens the portfolio page with the player.](media/brag.jpg)](https://anubhx.runs-on.dev/#/works/critiqueai)
+
+Watch it on [my portfolio](https://anubhx.runs-on.dev/#/works/critiqueai) or download [media/brag.mp4](media/brag.mp4). About 20 seconds, with sound.
+
 ## Demo
 
 <p align="center">
